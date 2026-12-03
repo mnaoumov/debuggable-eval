@@ -18,6 +18,7 @@ import commentsConfigs from '@eslint-community/eslint-plugin-eslint-comments/con
 import { includeIgnoreFile } from '@eslint/compat';
 import eslint from '@eslint/js';
 import { noAsyncCallbackToUnsafeReturn } from '@mnaoumov/typescript-dev-toolkit/linters/eslint-rules/no-async-callback-to-unsafe-return';
+import { noUndefinedReturnType } from '@mnaoumov/typescript-dev-toolkit/linters/eslint-rules/no-undefined-return-type';
 import { noUsedUnderscoreVariables } from '@mnaoumov/typescript-dev-toolkit/linters/eslint-rules/no-used-underscore-variables';
 import { getRootFolder } from '@mnaoumov/typescript-dev-toolkit/root';
 // eslint-disable-next-line import-x/no-rename-default -- The default export name `plugin` is too confusing.
@@ -38,6 +39,7 @@ import tseslint from 'typescript-eslint';
 const customEslintPlugin: ESLint.Plugin = {
   rules: {
     'no-async-callback-to-unsafe-return': noAsyncCallbackToUnsafeReturn,
+    'no-undefined-return-type': noUndefinedReturnType,
     'no-used-underscore-variables': noUsedUnderscoreVariables
   }
 };
@@ -679,6 +681,7 @@ function getTseslintConfigs(): Linter.Config[] {
         ],
         '@typescript-eslint/prefer-readonly': 'error',
         'custom/no-async-callback-to-unsafe-return': 'error',
+        'custom/no-undefined-return-type': 'error',
         'custom/no-used-underscore-variables': 'error'
       }
     }

@@ -16,6 +16,20 @@
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/micromark-extension-math/package.json','utf8')).dependencies.katex)\"",
       "expect": "^0.16.0",
       "manualCheck": "The check reads the range micromark-extension-math declares. When it admits 0.18.2 or later, drop the override and this entry and re-run `npm audit`."
+    },
+    "eslint-plugin-tsdoc": {
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/eslint-plugin-tsdoc/package.json','utf8')).dependencies['@typescript-eslint/utils'])\"",
+      "expect": "~8.56.0",
+      "manualCheck": "The check reads the @typescript-eslint/utils range eslint-plugin-tsdoc declares. When it admits a typescript-estree on minimatch 11 the override and this entry can go.",
+      "section": "overrides",
+      "why": "Clears minimatch GHSA-c859-jr93-m5j4: eslint-plugin-tsdoc pins @typescript-eslint/utils ~8.56.0, whose typescript-estree keeps minimatch 10, and minimatch has no 10.x fix. typescript-estree 8.56 calls only minimatch(filePath, pattern, { dot: true }), which minimatch 11 keeps."
+    },
+    "@typescript-eslint/typescript-estree": {
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@typescript-eslint/typescript-estree/package.json','utf8')).dependencies['minimatch'])\"",
+      "expect": "^11.0.1",
+      "manualCheck": "When the @typescript-eslint/typescript-estree this tree resolves declares minimatch ^11.0.8 or later, the override and this entry can go.",
+      "section": "overrides",
+      "why": "Clears minimatch GHSA-c859-jr93-m5j4: the @typescript-eslint/typescript-estree this tree resolves declares minimatch below 11, which has no fix. It calls only minimatch(), new Minimatch().match() or minimatch.match(), which minimatch 11 keeps."
     }
   }
 }

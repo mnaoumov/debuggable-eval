@@ -42,6 +42,7 @@
     "build": "npm run build:compile && npm run build:types",
     "build:compile": "jiti scripts/build-compile.ts",
     "build:types": "jiti scripts/build-types.ts",
+    "check:dependencies": "jiti scripts/check-dependencies.ts",
     "commit": "jiti scripts/commit.ts",
     "format": "jiti scripts/format.ts",
     "format:check": "jiti scripts/format-check.ts",
@@ -76,7 +77,7 @@
     "@eslint-community/eslint-plugin-eslint-comments": "^4.7.1",
     "@eslint/compat": "^2.0.5",
     "@eslint/js": "^10.0.1",
-    "@mnaoumov/typescript-dev-toolkit": "^13.0.0",
+    "@mnaoumov/typescript-dev-toolkit": "^13.3.0",
     "@mnaoumov/typescript-lib": "^1.0.0",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@total-typescript/ts-reset": "^0.6.1",
@@ -109,5 +110,9 @@
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.58.2",
     "vitest": "^5.0.5"
+  },
+  "allowScripts": {
+    "dprint": false,
+    "esbuild": false
   }
 }

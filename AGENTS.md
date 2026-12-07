@@ -23,6 +23,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 | Format            | `npm run format`                      |
 | Format (check)    | `npm run format:check`                |
 | Spellcheck        | `npm run spellcheck`                  |
+| Dependency check  | `npm run check:dependencies`          |
 | Markdown lint     | `npm run lint:md`                     |
 | Markdown lint fix | `npm run lint:md:fix`                 |
 | Test              | `npm test`                            |
@@ -38,6 +39,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
   - `.markdownlint-cli2.mjs` -> `scripts/markdownlint-cli2-config.ts`
   - `.nano-staged.mjs` -> `scripts/nano-staged-config.ts`
 - **`scripts/`** — all npm script entry points (`jiti scripts/<name>.ts`)
+- **`scripts/check-dependencies.ts`** — runs the toolkit's `assertCleanDependencies` (npm audit, install warnings, blocked install scripts). The release preflight runs it first and then every later step under `--throw-deprecation`. `allowScripts` in `package.json` denies the dprint and esbuild install scripts: both run from their prebuilt platform packages.
 - **`scripts/helpers/`** — the repo's own script wrappers (format, markdownlint). Generic helpers come from the published packages rather than local copies: `lint` (which tells a crashed ESLint apart from lint findings) from `@mnaoumov/typescript-dev-toolkit/linters/eslint`, `execFromRoot` / `getRootFolder` from `@mnaoumov/typescript-dev-toolkit/root`, `toPosixPath` and the type guards from `@mnaoumov/typescript-lib`. Do not copy a helper back in; if one is missing, get it exported from its package.
 - **Custom ESLint rules** (`no-async-callback-to-unsafe-return`, `no-used-underscore-variables`) are imported from `@mnaoumov/typescript-dev-toolkit/linters/eslint-rules/*` in `scripts/eslint-config.ts` and registered there under the `custom/` namespace.
 - **Type checking** — `tsconfig.json` sets `skipLibCheck: true` because markdownlint 0.42.0's own `lib/resolve-module.d.cts` fails TS2309 (reached through `markdownlint-rule-relative-links`). `scripts/build-types.ts` then re-checks every `tsconfig.json` file with `skipLibCheck: false` through `checkProjectTypes()` and reports only diagnostics in this repo's own files, printing how many upstream ones it ignored. When that count reads `0`, set `skipLibCheck` back to `false` and drop the step.

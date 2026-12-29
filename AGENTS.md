@@ -38,7 +38,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
   - `vitest.config.ts` -> `scripts/vitest-config.ts`
   - `.markdownlint-cli2.mjs` -> `scripts/markdownlint-cli2-config.ts`
   - `.nano-staged.mjs` -> `scripts/nano-staged-config.ts`
-- **`scripts/`** — all npm script entry points (`jiti scripts/<name>.ts`)
+- **`scripts/`** — all npm script entry points (`node scripts/<name>.ts`)
 - **`scripts/check-dependencies.ts`** — runs the toolkit's `assertCleanDependencies` (npm audit, install warnings, blocked install scripts). The release preflight runs it first and then every later step under `--throw-deprecation`. `allowScripts` in `package.json` denies the dprint and esbuild install scripts: both run from their prebuilt platform packages.
 - **`scripts/helpers/`** — the repo's own script wrappers (format, markdownlint). Generic helpers come from the published packages rather than local copies: `lint` (which tells a crashed ESLint apart from lint findings) from `@mnaoumov/typescript-dev-toolkit/linters/eslint`, `execFromRoot` / `getRootFolder` from `@mnaoumov/typescript-dev-toolkit/root`, `toPosixPath` and the type guards from `@mnaoumov/typescript-lib`. Do not copy a helper back in; if one is missing, get it exported from its package.
 - **Custom ESLint rules** (`no-async-callback-to-unsafe-return`, `no-used-underscore-variables`) are imported from `@mnaoumov/typescript-dev-toolkit/linters/eslint-rules/*` in `scripts/eslint-config.ts` and registered there under the `custom/` namespace.
